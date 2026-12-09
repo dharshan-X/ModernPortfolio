@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import TextReveal from './TextReveal'
+import MinecraftCardShell from './MinecraftCardShell'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -45,7 +45,7 @@ function MilestoneVisual({ index }) {
   if (index === 0) {
     // ProjectYolo OS Desktop Control Agent Simulator
     return (
-      <div className="w-full h-full bg-[#0d0e12] rounded-2xl relative overflow-hidden flex flex-col p-4 text-[10px] font-mono border border-indigo-500/20 select-none shadow-2xl">
+      <div className="w-full h-full bg-[#0d0e12] relative overflow-hidden flex flex-col p-3.5 text-[10px] font-mono select-none">
         {/* Mock OS Header */}
         <div className="flex justify-between items-center border-b border-indigo-500/10 pb-2 mb-2 shrink-0">
           <div className="flex items-center gap-1.5">
@@ -124,9 +124,9 @@ function MilestoneVisual({ index }) {
   if (index === 1) {
     // Skylabs Shell Interface
     return (
-      <div className="w-full h-full bg-[#1c1c1e] rounded-2xl p-4 flex flex-col font-mono text-zinc-300 border border-zinc-800 shadow-2xl relative select-none">
+      <div className="w-full h-full bg-[#1c1c1e] p-4 flex flex-col font-mono text-zinc-300 relative select-none">
         {/* macOS window controls */}
-        <div className="flex gap-1.5 mb-4 items-center border-b border-zinc-800 pb-2 shrink-0">
+        <div className="flex gap-1.5 mb-3 items-center border-b border-zinc-800 pb-2 shrink-0">
           <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
@@ -134,7 +134,7 @@ function MilestoneVisual({ index }) {
         </div>
         
         {/* Terminal logs */}
-        <div className="flex-1 space-y-1.5 text-[9px] md:text-[10px] text-left overflow-hidden">
+        <div className="flex-1 space-y-1 text-[9px] md:text-[10px] text-left overflow-hidden">
           <div className="text-zinc-500">$ npm run deploy --release</div>
           <div className="text-blue-400">➜  skylabs-cli v1.4.2</div>
           <div className="flex items-center gap-1.5">
@@ -153,20 +153,14 @@ function MilestoneVisual({ index }) {
             <span className="text-green-500">✔</span>
             <span className="text-green-400 font-bold">Successfully deployed to Edge</span>
           </div>
-          <div className="pt-1.5 text-zinc-400">
+          <div className="pt-1 text-zinc-400">
             URL: <span className="underline text-blue-400">https://skylabs.io</span>
           </div>
           <div className="text-zinc-500 flex items-center gap-1">
             <span>dharshan@skylabs:~$_</span>
-            <span className="w-1.5 h-3 bg-zinc-400 animate-[blink_1s_infinite_steps(1)] inline-block" />
+            <span className="w-1.5 h-3 bg-zinc-400 animate-[mcBlink_1s_infinite_steps(1)] inline-block" />
           </div>
         </div>
-
-        <style dangerouslySetInnerHTML={{ __html: `
-          @keyframes blink {
-            50% { opacity: 0; }
-          }
-        `}} />
       </div>
     );
   }
@@ -174,46 +168,43 @@ function MilestoneVisual({ index }) {
   if (index === 2) {
     // ActiveRAG / NetGuard Pro Node Graph
     return (
-      <div className="w-full h-full bg-[#0b0c10] rounded-2xl p-4 flex flex-col justify-between border border-blue-500/10 relative overflow-hidden select-none">
-        <div className="flex justify-between items-center text-[9px] font-mono text-blue-400 border-b border-blue-500/10 pb-2">
+      <div className="w-full h-full bg-[#0b0c10] p-3.5 flex flex-col justify-between relative overflow-hidden select-none">
+        <div className="flex justify-between items-center text-[9px] font-mono text-blue-400 border-b border-blue-500/10 pb-1.5">
           <span>ActiveRAG ENGINE // RETRIEVAL MAP</span>
           <span className="text-green-400">SIM: 0.942</span>
         </div>
         
         {/* SVG Node Graph */}
         <div className="flex-1 relative flex items-center justify-center">
-          <svg className="w-full h-full absolute inset-0" viewBox="0 0 200 200">
-            {/* Connection Paths */}
-            <path d="M 40 100 L 100 50" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <path d="M 40 100 L 100 150" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <path d="M 100 50 L 160 100" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <path d="M 100 150 L 160 100" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <path d="M 100 50 L 100 150" stroke="#10b981" strokeWidth="1.5" opacity="0.6" />
+          <svg className="w-full h-full" viewBox="0 0 260 120" preserveAspectRatio="xMidYMid meet">
+            <path d="M 45 60 L 130 28" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
+            <path d="M 45 60 L 130 92" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
+            <path d="M 130 28 L 215 60" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
+            <path d="M 130 92 L 215 60" stroke="#3b82f6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
+            <path d="M 130 28 L 130 92" stroke="#10b981" strokeWidth="1.5" opacity="0.6" />
             
-            {/* Animated particles */}
             <circle r="2" fill="#3b82f6">
-              <animateMotion dur="4s" repeatCount="indefinite" path="M 40 100 L 100 50 L 160 100" />
+              <animateMotion dur="4s" repeatCount="indefinite" path="M 45 60 L 130 28 L 215 60" />
             </circle>
             <circle r="2" fill="#10b981">
-              <animateMotion dur="3s" repeatCount="indefinite" path="M 100 150 L 100 50" />
+              <animateMotion dur="3s" repeatCount="indefinite" path="M 130 92 L 130 28" />
             </circle>
             
-            {/* Nodes */}
-            <circle cx="40" cy="100" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
-            <text x="40" y="103" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Query</text>
+            <circle cx="45" cy="60" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
+            <text x="45" y="63" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Query</text>
             
-            <circle cx="100" cy="50" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
-            <text x="100" y="53" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Vector</text>
+            <circle cx="130" cy="28" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
+            <text x="130" y="31" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Vector</text>
             
-            <circle cx="100" cy="150" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
-            <text x="100" y="153" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Doc DB</text>
+            <circle cx="130" cy="92" r="14" fill="#151d30" stroke="#3b82f6" strokeWidth="1.5" />
+            <text x="130" y="95" textAnchor="middle" fill="#93c5fd" fontSize="7" fontWeight="bold" fontFamily="monospace">Doc DB</text>
             
-            <circle cx="160" cy="100" r="16" fill="#064e3b" stroke="#10b981" strokeWidth="1.5" />
-            <text x="160" y="103" textAnchor="middle" fill="#a7f3d0" fontSize="7" fontWeight="bold" fontFamily="monospace">Context</text>
+            <circle cx="215" cy="60" r="16" fill="#064e3b" stroke="#10b981" strokeWidth="1.5" />
+            <text x="215" y="63" textAnchor="middle" fill="#a7f3d0" fontSize="7" fontWeight="bold" fontFamily="monospace">Context</text>
           </svg>
         </div>
 
-        <div className="flex justify-between items-center text-[8px] font-mono text-zinc-500 pt-2 border-t border-zinc-800">
+        <div className="flex justify-between items-center text-[8px] font-mono text-zinc-500 pt-1.5 border-t border-zinc-800">
           <span>THREAT: SECURE</span>
           <span>NETGUARD ACTIVE</span>
         </div>
@@ -223,7 +214,7 @@ function MilestoneVisual({ index }) {
 
   // index === 3: Core Systems Memory Allocator
   return (
-    <div className="w-full h-full bg-[#111112] rounded-2xl p-4 flex flex-col font-mono text-zinc-400 border border-zinc-800 shadow-2xl relative select-none">
+    <div className="w-full h-full bg-[#111112] p-3.5 flex flex-col font-mono text-zinc-400 relative select-none">
       <div className="flex justify-between items-center text-[9px] text-zinc-500 border-b border-zinc-800 pb-2 mb-2 shrink-0">
         <span>MEM_MAP // RUST_ALLOCATOR</span>
         <span className="text-zinc-600">0x7ffee3bf8</span>
@@ -322,49 +313,28 @@ export default function Experience() {
 
         {/* Milestone Slides */}
         {experiences.map((exp, i) => (
-          <div 
-            key={i} 
-            className="w-full lg:w-[600px] shrink-0 bg-surface border border-black/10 rounded-2xl md:rounded-[2.5rem] p-6 md:p-10 flex flex-col justify-between gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.03)] hover:border-black/15 hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] transition-all duration-500 lg:h-[70dvh] relative overflow-hidden"
+          <MinecraftCardShell
+            key={i}
+            cols={60}
+            maxRows={16}
+            maxHeight={12}
+            baseDepth={7}
+            className="mc-card-shell--milestone lg:w-[600px] shrink-0"
+            ariaLabel={`${exp.role} card`}
           >
-            {/* Year Watermark */}
-            <div className="absolute right-8 top-6 text-5xl md:text-7xl lg:text-9xl font-display font-bold text-black/5 select-none z-0">
-              {exp.year}
-            </div>
-
-            {/* Top Half: Visual */}
-            <div className="h-[160px] md:h-[200px] lg:h-[240px] lg:h-[45%] w-full relative z-10 flex items-center justify-center shrink-0">
+            <div className="mc-image-block">
               <MilestoneVisual index={i} />
             </div>
 
-            {/* Bottom Half: Content */}
-            <div className="space-y-4 relative z-10 flex-1 flex flex-col justify-between">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span className="text-primary font-mono text-[10px] tracking-widest uppercase font-bold">{exp.period}</span>
-                </div>
-                
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-text leading-tight truncate">
-                  {exp.role}
-                </h3>
-                
-                <p className="text-accent text-xs font-bold uppercase tracking-widest font-mono">{exp.company}</p>
-                
-                <p className="text-text-muted text-sm md:text-base leading-relaxed line-clamp-3">
-                  {exp.desc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 mt-4 shrink-0">
-                {exp.tags.map(tag => (
-                  <span key={tag} className="text-[8px] font-bold tracking-wider uppercase px-2.5 py-1 bg-black/5 border border-black/5 rounded-md text-text-muted">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+            <div className="mc-status-row">
+              <span className="mc-status-dot" aria-hidden="true" />
+              <span className="mc-status-label">{exp.period}</span>
             </div>
 
-          </div>
+            <h3 className="mc-title">{exp.role}</h3>
+            <p className="mc-eyebrow">{exp.company}</p>
+            <p className="mc-desc">{exp.desc}</p>
+          </MinecraftCardShell>
         ))}
         
       </div>

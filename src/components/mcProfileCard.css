@@ -1,0 +1,353 @@
+.mc-card-shell {
+  --mc-surface: #eaeaea;
+  --mc-slot-bg: #e2e2e2;
+  --mc-slot-shadow: #c2c2c2;
+  --mc-ink: #141414;
+  --mc-muted: #5c5c5c;
+
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  color: var(--mc-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mc-card-shell .mc-cap-svg,
+.mc-card-shell .mc-tail-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mc-card-shell .mc-card {
+  width: 100%;
+  background-color: var(--mc-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23eaeaea'/%3E%3Crect x='1' y='1' width='2' height='1' fill='%23e2e2e2'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23f2f2f2'/%3E%3Crect x='2' y='4' width='1' height='2' fill='%23e4e4e4'/%3E%3Crect x='6' y='5' width='2' height='1' fill='%23e1e1e1'/%3E%3Crect x='0' y='7' width='2' height='1' fill='%23f1f1f1'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
+  image-rendering: pixelated;
+  padding: 8px 24px 20px;
+  position: relative;
+  color: var(--mc-ink);
+}
+
+.mc-card-shell .mc-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.mc-card-shell .mc-avatar-slot {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mc-card-shell .mc-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.mc-card-shell .mc-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.mc-card-shell .mc-name {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--mc-ink);
+  margin: 0 0 4px 0;
+}
+
+.mc-card-shell .mc-handle {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--mc-muted);
+  text-decoration: none;
+}
+
+.mc-card-shell .mc-handle:hover {
+  color: var(--mc-ink);
+}
+
+.mc-card-shell .mc-bio {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #444444;
+  margin: 0 0 18px 0;
+}
+
+.mc-card-shell .mc-pixel-divider {
+  height: 2px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    #cccccc 0px,
+    #cccccc 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  margin-bottom: 16px;
+}
+
+.mc-card-shell .mc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mc-card-shell .mc-stat-slot {
+  background: var(--mc-slot-bg);
+  padding: 11px 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow:
+    inset 2px 2px 0 0 var(--mc-slot-shadow),
+    inset -2px -2px 0 0 #ffffff;
+}
+
+.mc-card-shell .mc-stat-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.mc-card-shell .mc-stat-value {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mc-ink);
+}
+
+.mc-card-shell .mc-stat-label {
+  font-family: 'Silkscreen', monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+}
+
+.mc-card-shell .mc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mc-card-shell .mc-section-title {
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.mc-card-shell .mc-repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-card-shell .mc-repo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.28);
+  border-left: 3px solid #bdbdbd;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mc-card-shell .mc-repo-row:hover {
+  background: rgba(255, 255, 255, 0.52);
+  border-left-color: #777777;
+}
+
+.mc-card-shell .mc-repo-icon-well {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: var(--mc-slot-bg);
+  box-shadow:
+    inset 2px 2px 0 0 var(--mc-slot-shadow),
+    inset -2px -2px 0 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.mc-card-shell .mc-repo-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.mc-card-shell .mc-repo-name {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--mc-ink);
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.mc-card-shell .mc-repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--mc-muted);
+  line-height: 1;
+}
+
+.mc-card-shell .mc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mc-card-shell .mc-lang-pixel {
+  width: 7px;
+  height: 7px;
+  background: #666666;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.mc-card-shell .mc-svg-icon {
+  display: block;
+  flex-shrink: 0;
+  shape-rendering: crispEdges;
+}
+
+@media (max-width: 560px) {
+  .mc-card-shell .mc-card {
+    padding: 8px 16px 16px;
+  }
+  .mc-card-shell .mc-name {
+    font-size: 21px;
+  }
+}
+
+/* Sculpted Milestone Card Variant (600px / 60x10px grid) */
+.mc-card-shell.mc-card-shell--milestone {
+  max-width: 600px;
+}
+
+.mc-card-shell.mc-card-shell--milestone .mc-card {
+  padding: 16px 40px 18px;
+}
+
+.mc-card-shell .mc-image-block {
+  width: 100%;
+  aspect-ratio: 513 / 236;
+  margin-bottom: 24px;
+  background: #121118;
+  overflow: hidden;
+}
+
+.mc-card-shell .mc-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mc-card-shell .mc-status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--mc-ink);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.mc-card-shell .mc-status-label {
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mc-ink);
+  text-transform: uppercase;
+}
+
+.mc-card-shell .mc-title {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--mc-ink);
+  margin: 0 0 8px 0;
+}
+
+.mc-card-shell .mc-eyebrow {
+  font-family: 'Silkscreen', monospace;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  margin: 0 0 14px 0;
+}
+
+.mc-card-shell .mc-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .mc-card-shell.mc-card-shell--milestone .mc-card {
+    padding: 12px 18px 16px;
+  }
+  .mc-card-shell .mc-title {
+    font-size: 25px;
+  }
+  .mc-card-shell .mc-desc {
+    font-size: 14px;
+  }
+}
+
+@keyframes mcBlink {
+  50% {
+    opacity: 0;
+  }
+}

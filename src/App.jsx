@@ -59,8 +59,8 @@ function App() {
       
       <CustomCursor />
       
-      <SmoothScroll>
-        <div className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
+      <SmoothScroll locked={loading}>
+        <div>
           <Navbar />
           <ScrollVelocitySkew>
             <main className="overflow-x-hidden">

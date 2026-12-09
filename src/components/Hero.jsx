@@ -1,12 +1,50 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { getPreloaderLogoMetrics } from './intro/introConstants'
+import { HeroVoxelScene } from './hero/HeroVoxelCanvas'
+
+const LETTER_SPACING_EM = (71 / 12 - 6.03) / 7
+
+function computeHeroTitleLayout() {
+  if (typeof window === 'undefined') {
+    return {
+      fontSize: 120,
+      topPx: 387,
+    }
+  }
+  const cssW = Math.floor(window.innerWidth)
+  const cssH = Math.floor(window.innerHeight)
+  const dpr = window.devicePixelRatio || 1
+  const metrics = getPreloaderLogoMetrics(cssW, cssH, dpr)
+  const fontSize = (12 * metrics.logoP) / dpr
+  const topPx = metrics.inkTopCss - 0.025 * fontSize
+
+  return { fontSize, topPx }
+}
 
 export default function Hero() {
   const containerRef = useRef(null)
+  const voxelCanvasRef = useRef(null)
   const imgRef = useRef(null)
   const nameRef = useRef(null)
   const nameOutlineRef = useRef(null)
+  const [titleLayout, setTitleLayout] = useState(computeHeroTitleLayout)
+
+  useEffect(() => {
+    const onResize = () => setTitleLayout(computeHeroTitleLayout())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  useEffect(() => {
+    const canvas = voxelCanvasRef.current
+    if (!canvas) return undefined
+
+    const scene = new HeroVoxelScene(canvas)
+    scene.start()
+    return () => scene.destroy()
+  }, [])
 
   useGSAP(() => {
     // Initial page load reveal sequence
@@ -65,36 +103,39 @@ export default function Hero() {
       {/* 60/40 Split Background */}
       {/* Top 60dvh: Light Grey */}
       <div className="absolute top-0 left-0 right-0 h-[60dvh] bg-[#e6e6e6] z-0" />
+      {/* Flat-3D Isometric Minecraft Diorama Canvas */}
+      <canvas
+        ref={voxelCanvasRef}
+        className="hero-top-el absolute top-0 left-0 right-0 w-full h-[60dvh] z-[5] pointer-events-none"
+        aria-hidden="true"
+      />
       {/* Bottom 40dvh: Solid Black */}
       <div className="absolute bottom-0 left-0 right-0 h-[40dvh] bg-black z-0 border-t border-black/5" />
 
       {/* Top Header Row */}
-      <div className="relative w-full px-6 md:px-12 py-8 flex justify-between items-start z-40">
-        {/* Top Left: Date / Time Coordinates */}
-        <div className="hero-top-el flex flex-col font-mono text-[9px] md:text-[10px] text-black/60 font-bold uppercase tracking-wider">
-          <span>07.00 PM IST</span>
-          <span>22 June 2026</span>
-        </div>
-
+      <div className="relative w-full px-6 md:px-12 py-8 flex justify-center items-start z-40">
         {/* Top Middle: Minimal Brand Accent */}
-        <div className="hero-top-el text-black font-mono text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] hidden sm:flex items-center gap-1.5">
+        <div className="hero-top-el text-black font-mono text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 bg-black rotate-45" />
           <span>Dharshan Balaji</span>
-        </div>
-
-        {/* Top Right: Location & Weather Coordinates */}
-        <div className="hero-top-el flex flex-col font-mono text-[9px] md:text-[10px] text-right text-black/60 font-bold uppercase tracking-wider">
-          <span>28°C</span>
-          <span>Salem, India</span>
         </div>
       </div>
 
       {/* Underlaid Title Text (z-10: Behind portrait) */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 select-none">
-        <h1 
+      <div
+        className="absolute inset-x-0 flex justify-center pointer-events-none z-10 select-none"
+        style={{ top: `${titleLayout.topPx}px` }}
+      >
+        <h1
           ref={nameRef}
-          className="w-full text-center font-satoshi font-black leading-none text-black tracking-tighter uppercase select-none"
-          style={{ transform: 'translateY(-10dvh)', fontSize: 'clamp(48px, 13vw, 180px)' }}
+          className="text-center font-minecraft font-normal leading-none text-black uppercase select-none whitespace-nowrap"
+          style={{
+            fontSize: `${titleLayout.fontSize}px`,
+            letterSpacing: `${LETTER_SPACING_EM}em`,
+            paddingRight: `${-LETTER_SPACING_EM}em`,
+            fontSynthesis: 'none',
+            transformOrigin: 'center 40%',
+          }}
         >
           Dharshan
         </h1>
@@ -113,38 +154,32 @@ export default function Hero() {
       </div>
 
       {/* Overlaid Outline Title Text (z-30: Layers in front for 3D depth) */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30 select-none">
-        <h1 
+      <div
+        className="absolute inset-x-0 flex justify-center pointer-events-none z-30 select-none"
+        style={{ top: `${titleLayout.topPx}px` }}
+      >
+        <h1
           ref={nameOutlineRef}
-          className="w-full text-center font-satoshi font-black leading-none tracking-tighter uppercase select-none"
-          style={{ 
-            transform: 'translateY(-10dvh)',
-            fontSize: 'clamp(48px, 13vw, 180px)',
+          className="text-center font-minecraft font-normal leading-none uppercase select-none whitespace-nowrap"
+          style={{
+            fontSize: `${titleLayout.fontSize}px`,
+            letterSpacing: `${LETTER_SPACING_EM}em`,
+            paddingRight: `${-LETTER_SPACING_EM}em`,
+            fontSynthesis: 'none',
+            transformOrigin: 'center 40%',
             WebkitTextStroke: '1.2px rgba(255,255,255,0.7)',
             color: 'transparent',
-            textFillColor: 'transparent'
+            textFillColor: 'transparent',
           }}
         >
           Dharshan
         </h1>
       </div>
 
-      {/* Phone/Sub-labels underneath massive name word */}
-      <div className="absolute left-0 right-0 top-[52dvh] -translate-y-1/2 z-35 px-6 md:px-12 flex justify-between pointer-events-none">
-        {/* Left Sub-label */}
-        <div className="hero-top-el text-left font-mono text-[9px] md:text-[10px] text-black font-extrabold uppercase tracking-widest pl-[4%]">
-          <span>மென்பொருள் // DEVELOPER</span>
-        </div>
-        {/* Right Sub-label */}
-        <div className="hero-top-el text-right font-mono text-[9px] md:text-[10px] text-black font-extrabold uppercase tracking-widest pr-[4%]">
-          <span>/dɑːr.ʃən/</span>
-        </div>
-      </div>
-
       {/* Bottom Content Area (Overlaying Black Section) */}
       <div className="relative w-full px-6 md:px-12 pb-10 md:pb-16 flex flex-col md:flex-row justify-between items-end gap-6 md:gap-0 z-40">
         
-        {/* Bottom Left: Bio Details & Translations */}
+        {/* Bottom Left: Bio Details */}
         <div className="hero-bottom-left flex flex-col gap-6 text-left max-w-sm md:max-w-md">
           {/* Accent Dots */}
           <div className="flex gap-1.5">
@@ -153,23 +188,16 @@ export default function Hero() {
             <span className="w-1.5 h-1.5 bg-white/40 rotate-45" />
           </div>
 
-          <div className="space-y-4 font-satoshi font-bold leading-relaxed text-white/80">
+          <div className="font-satoshi font-bold leading-relaxed text-white/80">
             {/* English description */}
             <p className="text-xs md:text-sm">
               Architecting autonomous agent loops, cloud infrastructure suites, and low-level security engines. Focus on speed, scalability, and robust system designs.
             </p>
-            {/* Tamil translation (editorial details matching screenshot style) */}
-            <p className="text-[11px] md:text-xs text-white/30 leading-relaxed font-normal">
-              கணினி மென்பொருள் பொறியாளர், அதிவேக அமைப்புகள் மற்றும் கணினி உள்கட்டமைப்பை உருவாக்குபவர்.
-            </p>
           </div>
         </div>
 
-        {/* Bottom Right: Role & Developer Name Titles */}
-        <div className="hero-bottom-right flex flex-col items-start md:items-end text-left md:text-right text-white space-y-3">
-          <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/50 font-bold">
-            SOFTWARE ENGINEER
-          </span>
+        {/* Bottom Right: Developer Name Title */}
+        <div className="hero-bottom-right flex flex-col items-start md:items-end text-left md:text-right text-white">
           <h2 className="text-2xl sm:text-4xl md:text-[46px] font-satoshi font-black leading-[0.9] tracking-tighter uppercase">
             Dharshan Balaji
           </h2>

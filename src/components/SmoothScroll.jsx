@@ -9,7 +9,7 @@ const LenisContext = createContext(null)
 
 export const useLenis = () => useContext(LenisContext)
 
-export default function SmoothScroll({ children }) {
+export default function SmoothScroll({ children, locked = false }) {
   const lenisRef = useRef(null)
 
   useEffect(() => {
@@ -34,6 +34,16 @@ export default function SmoothScroll({ children }) {
       gsap.ticker.remove(onRaf)
     }
   }, [])
+
+  useEffect(() => {
+    const lenis = lenisRef.current
+    if (!lenis) return
+    if (locked) {
+      lenis.stop()
+    } else {
+      lenis.start()
+    }
+  }, [locked])
 
   return (
     <LenisContext.Provider value={lenisRef}>

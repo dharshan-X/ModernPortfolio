@@ -2,11 +2,20 @@
 @import url('https://fonts.cdnfonts.com/css/satoshi');
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'MinecraftBlocky';
+  src: url('/fonts/MinecraftBlocky.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Syne', sans-serif;
   --font-outfit: 'Outfit', sans-serif;
   --font-satoshi: 'Satoshi', sans-serif;
+  --font-minecraft: 'MinecraftBlocky', sans-serif;
   
   --color-bg: #d7d6d5;
   --color-surface: #e6e6e6;
@@ -37,6 +46,28 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body.intro-locked {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .intro-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 10001;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+
+  .intro-canvas.done {
+    display: none;
+    pointer-events: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
