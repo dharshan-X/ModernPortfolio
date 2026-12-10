@@ -231,7 +231,7 @@ function rasterizeDitheredTriangle(ctx, p0, p1, p2, uv0, uv1, uv2, opts) {
  */
 function computeCubePose({ cubeX, cubeY, cell, progress, dpr }) {
   const p = progress
-  if (p < 0.22 || p > 0.92) return null
+  if (p < 0.18 || p > 0.89) return null
 
   const px = Math.max(4, Math.round((window.innerWidth < 640 ? 4 : 5) * dpr))
 
@@ -243,25 +243,25 @@ function computeCubePose({ cubeX, cubeY, cell, progress, dpr }) {
   let chargeFlash = 0
   let openT = 0
 
-  if (p < 0.36) {
+  if (p < 0.3) {
     // Stage 2 (CHUNK): Cube emerges & starts lifting top lid right before suction
-    const t2 = clamp((p - 0.22) / 0.14)
+    const t2 = clamp((p - 0.18) / 0.12)
     const s = 0.28 + t2 * 0.42
     scaleX = s
     scaleY = s
     rotYDeg = -225 + t2 * 65
-    openT = clamp((p - 0.31) / 0.05) * 0.55
-  } else if (p < 0.56) {
-    // Stage 3 (CUBE SUCKS FROM TOP): Top lid lifts wide open exposing top blackhole vortex!
-    const t3 = clamp((p - 0.36) / 0.2)
+    openT = clamp((p - 0.25) / 0.05) * 0.55
+  } else if (p < 0.48) {
+    // Stage 3 (TOP BLACKHOLE SUCK): Top lid lifts wide open exposing top blackhole vortex!
+    const t3 = clamp((p - 0.3) / 0.18)
     const s = 0.7 + t3 * 0.34
     scaleX = s
     scaleY = s
     rotYDeg = -160 + t3 * 115
     openT = 0.55 + clamp(t3 / 0.22) * 0.45
-  } else if (p < 0.6) {
+  } else if (p < 0.51) {
     // Forge A: Top lid snaps shut trapping all chunks + squash & white-dither forge charge!
-    const tfA = clamp((p - 0.56) / 0.04)
+    const tfA = clamp((p - 0.48) / 0.03)
     const sq = Math.sin(tfA * Math.PI)
     scaleX = 1.04 + sq * 0.24
     scaleY = 1.04 - sq * 0.24
@@ -269,9 +269,9 @@ function computeCubePose({ cubeX, cubeY, cell, progress, dpr }) {
     openT = clamp(1 - tfA * 2.4)
     rotYDeg = -45
     rotXDeg = -32 + sq * 8
-  } else if (p < 0.64) {
+  } else if (p < 0.54) {
     // Forge B: Leap upward + rapid 360-deg Minecraft Forge Spin (lid sealed shut!)
-    const tfB = clamp((p - 0.6) / 0.04)
+    const tfB = clamp((p - 0.51) / 0.03)
     const arc = Math.sin(tfB * Math.PI)
     leapY = -arc * cell * 5.8
     scaleX = 1.06 + arc * 0.1
@@ -280,9 +280,9 @@ function computeCubePose({ cubeX, cubeY, cell, progress, dpr }) {
     openT = 0
     rotYDeg = -45 + tfB * 360
     rotXDeg = -32 - arc * 12
-  } else if (p < 0.66) {
-    // Forge C: Slam impact + pop top lid wide open for top eruption!
-    const tfC = clamp((p - 0.64) / 0.02)
+  } else if (p < 0.56) {
+    // Forge C: Slam impact + pop top lid wide open for top whitehole chunk eruption!
+    const tfC = clamp((p - 0.54) / 0.02)
     const slam = Math.sin(tfC * Math.PI)
     scaleX = 1.06 + slam * 0.18
     scaleY = 1.06 - slam * 0.14
@@ -290,17 +290,17 @@ function computeCubePose({ cubeX, cubeY, cell, progress, dpr }) {
     chargeFlash = slam * 0.75
     rotYDeg = 315
   } else {
-    // Reverse Build: Top lid stays open erupting next-page chunks (0.66..0.80), then shrinks & dissolves
-    const tOut = clamp((p - 0.66) / 0.26)
-    const outScale = tOut > 0.54 ? clamp(1 - (tOut - 0.54) / 0.44) : 1
+    // Reverse Build: Top lid stays open erupting chunks (0.56..0.77), then shrinks & dissolves (0.77..0.89)
+    const tOut = clamp((p - 0.56) / 0.33)
+    const outScale = tOut > 0.64 ? clamp(1 - (tOut - 0.64) / 0.35) : 1
     scaleX = 1.04 * outScale
     scaleY = 1.04 * outScale
-    openT = tOut > 0.62 ? clamp(1 - (tOut - 0.62) / 0.25) : 0.9 + clamp(tOut / 0.15) * 0.1
-    rotYDeg = 315 + tOut * 90
+    openT = tOut > 0.68 ? clamp(1 - (tOut - 0.68) / 0.22) : 0.9 + clamp(tOut / 0.12) * 0.1
+    rotYDeg = 315 + tOut * 110
   }
 
   const fillCurve =
-    p < 0.31 ? clamp((p - 0.22) / 0.09) : p > 0.8 ? clamp(1 - (p - 0.8) / 0.12) : 1
+    p < 0.26 ? clamp((p - 0.18) / 0.08) : p > 0.79 ? clamp(1 - (p - 0.79) / 0.1) : 1
   const fillThreshold = Math.pow(fillCurve, 0.76)
   if (scaleX <= 0.05 || fillThreshold <= 0.04) return null
 
@@ -390,13 +390,13 @@ function drawTopBlackholeVortex(ctx, pose) {
   const { p, px, radAvg, mouthX, mouthY, openT } = pose
   if (openT <= 0.12) return
 
-  const isSucking = p >= 0.34 && p <= 0.57
-  const isReleasing = p >= 0.65 && p <= 0.83
+  const isSucking = p >= 0.28 && p <= 0.49
+  const isReleasing = p >= 0.55 && p <= 0.8
   if (!isSucking && !isReleasing) return
 
   const strength = isSucking
-    ? Math.sin(clamp((p - 0.34) / 0.23) * Math.PI) * openT
-    : Math.sin(clamp((p - 0.65) / 0.18) * Math.PI) * openT
+    ? Math.sin(clamp((p - 0.28) / 0.21) * Math.PI) * openT
+    : Math.sin(clamp((p - 0.55) / 0.25) * Math.PI) * openT
   if (strength <= 0.05) return
 
   const diskRx = radAvg * (1.55 + strength * 0.65)
@@ -510,8 +510,8 @@ function drawCubeTopLid(ctx, pose) {
   const { p, px, cx, cy, radAvg, openT, fillThreshold, chargeFlash } = pose
 
   // Forge Spin & Slam Shockwave Ring!
-  if (p >= 0.59 && p <= 0.72) {
-    const ringT = clamp((p - 0.59) / 0.13)
+  if (p >= 0.5 && p <= 0.62) {
+    const ringT = clamp((p - 0.5) / 0.12)
     const ringR = radAvg * (1.25 + ringT * 1.9)
     const pts = 20
     for (let k = 0; k < pts; k++) {
@@ -661,14 +661,14 @@ function applyBayerDitherOnly(piece, level) {
   }
 }
 
-function applyChunkDitherMask(piece, cols, rows, maskD) {
+function applyChunkDitherMask(piece, cols, rows, maskD, ditherLevel = 4) {
   const el = piece.el
-  const key = `chunk:${cols}x${rows}:${maskD}`
+  const key = `chunk:${ditherLevel}:${cols}x${rows}:${maskD}`
   if (piece.lastMaskKey !== key) {
     piece.lastMaskKey = key
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none"><path fill="#fff" d="${maskD}"/></svg>`
     const chunkUrl = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
-    const combined = `${chunkUrl}, ${BAYER_DITHER_MASKS[4]}`
+    const combined = `${chunkUrl}, ${BAYER_DITHER_MASKS[ditherLevel]}`
     el.style.maskImage = combined
     el.style.WebkitMaskImage = combined
     el.style.maskSize = '100% 100%, 16px 16px'
@@ -701,25 +701,25 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
 
   // Strict non-overlapping gates
   if (mode === 'pack') {
-    if (p <= 0.08) {
+    if (p <= 0.06) {
       // Stage 0: STOP — completely crisp while held still at end of section
       clearPiece(piece)
       return
     }
-    if (p >= 0.56) {
+    if (p >= 0.48) {
       if (el.style.opacity !== '0') el.style.opacity = '0'
       clearPieceMask(piece)
       if (el.style.filter !== '') el.style.filter = ''
       return
     }
   } else {
-    if (p <= 0.66) {
+    if (p <= 0.56) {
       if (el.style.opacity !== '0') el.style.opacity = '0'
       clearPieceMask(piece)
       if (el.style.filter !== '') el.style.filter = ''
       return
     }
-    if (p >= 0.96) {
+    if (p >= 0.95) {
       clearPiece(piece)
       return
     }
@@ -734,7 +734,7 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
     rect.right < -120 ||
     rect.left > vw + 120
   ) {
-    if ((mode === 'pack' && p >= 0.36) || (mode === 'unpack' && p <= 0.8)) {
+    if ((mode === 'pack' && p >= 0.3) || (mode === 'unpack' && p <= 0.87)) {
       if (el.style.opacity !== '0') el.style.opacity = '0'
       clearPieceMask(piece)
     } else {
@@ -743,17 +743,17 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
     return
   }
 
-  // Stage 1: PURE BAYER DITHER (outgoing 0.08..0.22, incoming reverse 0.89..0.96)
-  if (mode === 'pack' && p <= 0.22) {
-    const ditherT = clamp((p - 0.08) / 0.14)
+  // Stage 1: PURE BAYER DITHER (outgoing 0.06..0.18, incoming reverse un-dither 0.87..0.95)
+  if (mode === 'pack' && p <= 0.18) {
+    const ditherT = clamp((p - 0.06) / 0.12)
     const level = Math.min(4, Math.max(1, Math.ceil(ditherT * 4)))
     applyBayerDitherOnly(piece, level)
     return
   }
 
-  if (mode === 'unpack' && p >= 0.89) {
-    const unditherT = clamp((p - 0.89) / 0.07)
-    const level = Math.max(1, 4 - Math.floor(unditherT * 4))
+  if (mode === 'unpack' && p >= 0.87) {
+    const unditherT = clamp((p - 0.87) / 0.08)
+    const level = Math.max(1, 3 - Math.floor(unditherT * 3))
     applyBayerDitherOnly(piece, level)
     return
   }
@@ -788,9 +788,9 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
   let visibleCells = 0
 
   if (mode === 'pack') {
-    const inChunkStage = p <= 0.36
-    const chunkT = clamp((p - 0.22) / 0.14)
-    const suckGlobal = clamp((p - 0.36) / 0.2)
+    const inChunkStage = p <= 0.3
+    const chunkT = clamp((p - 0.18) / 0.12)
+    const suckGlobal = clamp((p - 0.3) / 0.18)
 
     if (inChunkStage) {
       if (el.style.filter !== DITHER_FILTERS[4]) el.style.filter = DITHER_FILTERS[4]
@@ -914,12 +914,10 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
       }
     }
   } else {
-    // Reverse Build (0.66..0.89):
-    // - 0.66..0.80: Open cube blasts small chunks out to separated hover cloud
-    // - 0.80..0.89: Hovering separated chunks pull together & lock into the dithered DOM
-    const inBlastStage = p <= 0.8
-    const blastGlobal = clamp((p - 0.66) / 0.14)
-    const joinGlobal = clamp((p - 0.8) / 0.09)
+    // Progressive Chunk-by-Chunk Formation (0.56..0.87):
+    // Each chunk erupts UP & spirals OUT from the open top blackhole -> hovers separated ->
+    // snaps straight into its exact grid cell -> IMMEDIATELY reveals that real DOM square!
+    const formGlobal = clamp((p - 0.56) / 0.31)
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -928,6 +926,22 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
         const seed = hashWide(pieceIdx * 53 + 19, c, r)
         const seed2 = hashWide(pieceIdx * 79 + 29, c, r)
         const distNorm = clamp(Math.hypot(homeX - bhX, homeY - bhY) / maxDist)
+
+        // Staggered wave: nearest chunks land & build DOM first, outer chunks build progressively!
+        const launchAt = distNorm * 0.38 + seed * 0.2
+        const flightT = clamp((formGlobal - launchAt) / 0.4)
+
+        if (flightT >= 0.96) {
+          // Chunk has locked into place — reveal this exact square cell on the incoming element!
+          visibleCells++
+          maskD += `M${c} ${r}h1.02v1.02h-1.02Z`
+          continue
+        }
+
+        if (flightT <= 0.015 || piece.noChunks) continue
+        if (piece.imgBuf && !cellHasOpaqueMedia(piece.imgBuf, c * cwNorm, r * chNorm, cwNorm, chNorm)) {
+          continue
+        }
 
         const outDx = homeX - pieceCx
         const outDy = homeY - pieceCy
@@ -943,16 +957,9 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
         let curYCss
         let sizeFactor = 1
 
-        if (inBlastStage) {
-          if (piece.noChunks) continue
-          if (piece.imgBuf && !cellHasOpaqueMedia(piece.imgBuf, c * cwNorm, r * chNorm, cwNorm, chNorm)) {
-            continue
-          }
-          const blastStart = distNorm * 0.32 + seed * 0.14
-          const blastT = clamp((blastGlobal - blastStart) / 0.52)
-          if (blastT <= 0.02) continue
-
-          // Inverse blackhole whitehole eruption: shoot UP & spiral OUT from the open top mouth!
+        if (flightT < 0.68) {
+          // Phase 1: Erupt UP & spiral OUT from the open top blackhole to separated hover spot
+          const blastT = clamp(flightT / 0.68)
           const rev = 1 - blastT
           const r0 = Math.hypot(sepX - bhX, sepY - bhY)
           const theta0 = Math.atan2(sepY - bhY, sepX - bhX)
@@ -983,17 +990,8 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
             }
           }
         } else {
-          const joinStart = distNorm * 0.3 + seed * 0.15
-          const joinT = clamp((joinGlobal - joinStart) / 0.52)
-          if (joinT >= 0.96) {
-            visibleCells++
-            maskD += `M${c} ${r}h1.02v1.02h-1.02Z`
-            continue
-          }
-          if (piece.noChunks) continue
-          if (piece.imgBuf && !cellHasOpaqueMedia(piece.imgBuf, c * cwNorm, r * chNorm, cwNorm, chNorm)) {
-            continue
-          }
+          // Phase 2: Pull smoothly from separated hover straight into its exact DOM grid cell!
+          const joinT = clamp((flightT - 0.68) / 0.28)
           const joinEase = joinT * joinT
           curXCss = sepX + (homeX - sepX) * joinEase
           curYCss = sepY + (homeY - sepY) * joinEase
@@ -1024,11 +1022,11 @@ function processChunkedPiece(ctx, { piece, pieceIdx, action, dpr, vw, vh }) {
       clearPieceMask(piece)
       if (el.style.filter !== '') el.style.filter = ''
     } else if (visibleCells === cols * rows) {
-      applyBayerDitherOnly(piece, 4)
+      applyBayerDitherOnly(piece, 3)
     } else {
-      if (el.style.filter !== DITHER_FILTERS[4]) el.style.filter = DITHER_FILTERS[4]
+      if (el.style.filter !== DITHER_FILTERS[3]) el.style.filter = DITHER_FILTERS[3]
       if (el.style.opacity !== '1') el.style.opacity = '1'
-      applyChunkDitherMask(piece, cols, rows, maskD)
+      applyChunkDitherMask(piece, cols, rows, maskD, 3)
     }
   }
 }
@@ -1290,23 +1288,23 @@ export default function VoxelSectionTransitions({ shaderEngineRef = null, paused
         const cubeY = vh * 0.5
 
         if (!reducedMotion && !navJumping && p > 0.002 && p < 0.998) {
-          // Stage 0..3 (0.00..0.56): HOLD outgoing page STOPPED at the exact end of the section!
-          if (p < 0.56) {
+          // Stage 0..3 (0.00..0.48): HOLD outgoing page STOPPED at the exact end of the section!
+          if (p < 0.48) {
             const existing = stageHold[cfg.prev]
             if (!existing || proximity >= existing.priority) {
               stageHold[cfg.prev] = { dy: traveled, priority: proximity + 1 }
             }
           }
 
-          // Reverse Build (0.66..0.996): HOLD incoming page STOPPED at top: 0 while cube builds it!
-          if (p > 0.66 && p < 0.996 && remaining > 0.5) {
+          // Chunk-by-Chunk Formation (0.56..0.996): HOLD incoming page STOPPED at top: 0 while cube builds it!
+          if (p > 0.56 && p < 0.996 && remaining > 0.5) {
             const existing = stageHold[cfg.next]
             if (!existing || proximity >= existing.priority) {
               stageHold[cfg.next] = { dy: -remaining, priority: proximity + 1 }
             }
           }
 
-          const prevPriority = p <= 0.62 ? 1 + proximity : proximity
+          const prevPriority = p <= 0.52 ? 1 + proximity : proximity
           const existingPrev = activeSectionAction[cfg.prev]
           if (!existingPrev || prevPriority > existingPrev.priority) {
             activeSectionAction[cfg.prev] = {
@@ -1318,7 +1316,7 @@ export default function VoxelSectionTransitions({ shaderEngineRef = null, paused
             }
           }
 
-          const nextPriority = p >= 0.5 ? 1 + proximity : proximity
+          const nextPriority = p >= 0.48 ? 1 + proximity : proximity
           const existingNext = activeSectionAction[cfg.next]
           if (!existingNext || nextPriority > existingNext.priority) {
             activeSectionAction[cfg.next] = {
@@ -1337,11 +1335,11 @@ export default function VoxelSectionTransitions({ shaderEngineRef = null, paused
           // Seam stays tucked along the bottom edge during Stage 0 (STOP) & Stage 1 (DITHER),
           // glides through center parted around the cube during Stages 2/3/Forge, then exits top.
           const seamAnchorY =
-            p <= 0.22
+            p <= 0.18
               ? vh - 6
               : p >= 0.78
                 ? 6
-                : (vh - 12) * (1 - clamp((p - 0.22) / 0.56)) + 6
+                : (vh - 12) * (1 - clamp((p - 0.18) / 0.6)) + 6
           peakProximity = Math.max(peakProximity, proximity)
           visibleSeams.push({ cfg, anchorY: seamAnchorY * dpr, seamProgress: p })
         }
