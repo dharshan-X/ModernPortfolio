@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import './mcProfileCard.css'
 
 const STEP = 10
@@ -129,6 +129,7 @@ export default function MinecraftCardShell({
   ariaLabel,
   children,
 }) {
+  const shellRef = useRef(null)
   const rawId = useId().replace(/:/g, '')
   const capPatternId = `mcStoneCap-${rawId}`
   const tailPatternId = `mcStoneTail-${rawId}`
@@ -144,14 +145,32 @@ export default function MinecraftCardShell({
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return undefined
     }
+    const el = shellRef.current
+    if (!el) return undefined
+
+    let isVisible = true
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting)
+      },
+      { rootMargin: '150px' }
+    )
+    observer.observe(el)
+
     const timer = window.setInterval(() => {
-      setTail((prev) => stepTailAnimation(prev, { cols, maxRows, maxHeight }))
+      if (isVisible && !document.hidden) {
+        setTail((prev) => stepTailAnimation(prev, { cols, maxRows, maxHeight }))
+      }
     }, 240)
-    return () => window.clearInterval(timer)
+
+    return () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+    }
   }, [cols, maxRows, maxHeight])
 
   return (
-    <div className={`mc-card-shell ${className}`.trim()} aria-label={ariaLabel}>
+    <div ref={shellRef} className={`mc-card-shell ${className}`.trim()} aria-label={ariaLabel}>
       <svg
         className="mc-cap-svg"
         viewBox={`0 0 ${viewWidth} 24`}
@@ -162,6 +181,12 @@ export default function MinecraftCardShell({
         <rect x="16" y="0" width={viewWidth - 32} height="8" fill={`url(#${capPatternId})`} />
         <rect x="8" y="8" width={viewWidth - 16} height="8" fill={`url(#${capPatternId})`} />
         <rect x="0" y="16" width={viewWidth} height="8" fill={`url(#${capPatternId})`} />
+        {/* Top pixel bevel highlights */}
+        <rect x="16" y="0" width={viewWidth - 32} height="2" fill="#f8f8f8" />
+        <rect x="8" y="8" width="8" height="2" fill="#f8f8f8" />
+        <rect x="0" y="16" width="8" height="2" fill="#f8f8f8" />
+        <rect x={viewWidth - 16} y="8" width="8" height="2" fill="#d0d0d0" />
+        <rect x={viewWidth - 8} y="16" width="8" height="2" fill="#d0d0d0" />
       </svg>
 
       <article className="mc-card">{children}</article>

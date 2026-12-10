@@ -10,6 +10,8 @@ import CustomCursor from './components/CustomCursor'
 import SmoothScroll from './components/SmoothScroll'
 import LoadingScreen from './components/LoadingScreen'
 import ScrollVelocitySkew from './components/ScrollVelocitySkew'
+import VoxelBackgroundShader from './components/VoxelBackgroundShader'
+import VoxelSectionTransitions from './components/VoxelSectionTransitions'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -19,57 +21,53 @@ gsap.registerPlugin(ScrollTrigger)
 function App() {
   const [loading, setLoading] = useState(true)
   const mainRef = useRef(null)
+  const shaderEngineRef = useRef(null)
 
   const handleLoadingComplete = useCallback(() => setLoading(false), [])
 
   useGSAP(() => {
     if (loading) return
-    
-    // Recalculate ScrollTrigger positions once content is rendered and visible
+
+    // Recalculate ScrollTrigger positions once preloader settles and layout stabilizes
     ScrollTrigger.refresh()
-    
-    // Select all sections except hero and experience (which has horizontal scroll pinning)
-    const sections = gsap.utils.toArray('section:not(#hero):not(#experience)')
-    
-    sections.forEach((section, i) => {
-      gsap.fromTo(section, 
-        { 
-          x: i % 2 === 0 ? (window.innerWidth < 640 ? 40 : 150) : (window.innerWidth < 640 ? -40 : -150), 
-          autoAlpha: 0 
-        },
-        {
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 95%',
-            end: 'top 30%',
-            scrub: 1,
-          },
-          x: 0,
-          autoAlpha: 1,
-          ease: 'none',
-          clearProps: 'transform' // Clear props so nested fixed elements/transforms don't break
-        }
-      )
-    })
   }, [loading], { scope: mainRef })
 
   return (
-    <div className="relative min-h-screen bg-bg selection:bg-primary selection:text-white" ref={mainRef}>
+    <div className="relative min-h-screen bg-transparent selection:bg-primary selection:text-white" ref={mainRef}>
+      <VoxelBackgroundShader paused={loading} engineRef={shaderEngineRef} />
       {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
       
       <CustomCursor />
       
       <SmoothScroll locked={loading}>
-        <div>
+        <div className="relative z-10">
           <Navbar />
+          <VoxelSectionTransitions shaderEngineRef={shaderEngineRef} paused={loading} />
           <ScrollVelocitySkew>
-            <main className="overflow-x-hidden">
-              <Hero />
-              <About />
-              <Experience />
-              <Skills />
-              <Projects />
-              <Contact />
+            <main className="overflow-x-clip">
+              <div data-mc-stage="hero">
+                <Hero />
+              </div>
+              <div data-voxel-seam="hero-about" aria-hidden="true" className="h-[120vh] w-full pointer-events-none" />
+              <div data-mc-stage="about">
+                <About />
+              </div>
+              <div data-voxel-seam="about-experience" aria-hidden="true" className="h-[120vh] w-full pointer-events-none" />
+              <div data-mc-stage="experience">
+                <Experience />
+              </div>
+              <div data-voxel-seam="experience-skills" aria-hidden="true" className="h-[120vh] w-full pointer-events-none" />
+              <div data-mc-stage="skills">
+                <Skills />
+              </div>
+              <div data-voxel-seam="skills-projects" aria-hidden="true" className="h-[120vh] w-full pointer-events-none" />
+              <div data-mc-stage="projects">
+                <Projects />
+              </div>
+              <div data-voxel-seam="projects-contact" aria-hidden="true" className="h-[120vh] w-full pointer-events-none" />
+              <div data-mc-stage="contact">
+                <Contact />
+              </div>
             </main>
           </ScrollVelocitySkew>
         </div>

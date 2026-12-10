@@ -652,7 +652,7 @@ export default function Projects() {
   const goNext = () => scrollToIndex(Math.min(maxIndex, activeIndex + 1))
 
   return (
-    <section id="projects" ref={containerRef} className="section-padding bg-bg relative overflow-hidden">
+    <section id="projects" ref={containerRef} className="section-padding bg-transparent relative overflow-x-clip">
       {/*
         Header is a vertical stack (Section 4.7 Split-Header Ban).
         No eyebrow micro-label, no right-column explainer paragraph.
@@ -660,20 +660,20 @@ export default function Projects() {
         to anchor the carousel without splitting the header.
       */}
       <div className="max-w-7xl mx-auto px-6">
-        <div className="projects-header mb-12 md:mb-16 max-w-4xl">
+        <div data-mc-piece="projects" className="projects-header mb-12 md:mb-16 w-fit max-w-4xl">
           <TextReveal
             as="h2"
-            className="projects-title-a text-[34px] sm:text-[52px] md:text-[84px] font-display font-bold leading-[0.95] uppercase"
+            className="projects-title-a text-[34px] sm:text-[52px] md:text-[78px] font-minecraft font-normal leading-[1.02] tracking-[0.03em] uppercase text-[#141414]"
           >
             Selected
           </TextReveal>
           <TextReveal
             as="h2"
-            className="projects-title-b text-[34px] sm:text-[52px] md:text-[84px] font-display font-bold leading-[0.95] uppercase gradient-text -mt-2"
+            className="projects-title-b text-[34px] sm:text-[52px] md:text-[78px] font-minecraft font-normal leading-[1.02] tracking-[0.03em] uppercase text-[#3f3f46] mt-1"
           >
             Artifacts
           </TextReveal>
-          <p className="projects-body mt-6 max-w-2xl text-text-muted text-base md:text-lg leading-relaxed">
+          <p className="projects-body mt-6 max-w-2xl text-[#2d2d2d] text-base md:text-lg leading-relaxed">
             Recent work in AI, security, and systems engineering.
           </p>
         </div>
@@ -709,6 +709,8 @@ export default function Projects() {
               target="_blank"
               rel="noopener noreferrer"
               data-carousel-card
+              data-mc-piece="projects"
+              data-mc-tone="card"
               aria-label={`${project.title}, view on GitHub`}
               className="project-card group relative flex flex-col gap-5 shrink-0 w-[78vw] sm:w-[60vw] md:w-[42vw] lg:w-[34vw] xl:w-[28vw] snap-start"
             >
@@ -742,7 +744,10 @@ export default function Projects() {
                 </div>
 
                 {/* Bottom: oversized title. Slips up a few px on card hover. */}
-                <h4 className="project-title text-[28px] sm:text-[32px] md:text-[36px] font-display font-bold leading-[0.95] tracking-tight text-text will-change-transform">
+                <h4
+                  className="project-title text-[26px] sm:text-[30px] md:text-[32px] font-minecraft font-normal leading-[1.05] tracking-[0.02em] text-text will-change-transform"
+                  style={{ fontSynthesis: 'none' }}
+                >
                   {project.title}
                 </h4>
               </div>
@@ -754,18 +759,21 @@ export default function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-text-muted"
+                      className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#3a3a3a]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-display font-bold text-text group-hover:text-primary transition-colors leading-tight">
+                <h3
+                  className="text-xl md:text-2xl font-minecraft font-normal text-text group-hover:text-primary transition-colors leading-tight tracking-[0.02em]"
+                  style={{ fontSynthesis: 'none' }}
+                >
                   {project.title}
                 </h3>
 
-                <p className="text-text-muted text-sm md:text-base leading-relaxed">
+                <p className="text-[#2d2d2d] text-sm md:text-base leading-relaxed">
                   {project.summary}
                 </p>
 
@@ -790,7 +798,7 @@ export default function Projects() {
           are navigation controls, not CTAs, so they do not violate
           the "no duplicate CTA intent" rule.
         */}
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 mt-10 md:mt-14 flex items-center justify-between gap-6">
+        <div data-mc-piece="projects" className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 mt-10 md:mt-14 flex items-center justify-between gap-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-text-muted">
             <span className="text-text font-bold">
               {String(activeIndex + 1).padStart(2, '0')}

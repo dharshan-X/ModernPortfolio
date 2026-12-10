@@ -12,10 +12,13 @@
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'MinecraftBlocky', 'Pixelify Sans', sans-serif;
   --font-outfit: 'Outfit', sans-serif;
   --font-satoshi: 'Satoshi', sans-serif;
-  --font-minecraft: 'MinecraftBlocky', sans-serif;
+  --font-minecraft: 'MinecraftBlocky', 'Pixelify Sans', sans-serif;
+  --font-pixel: 'Pixelify Sans', sans-serif;
+  --font-silk: 'Silkscreen', monospace;
+  --font-ibm: 'IBM Plex Mono', monospace;
   
   --color-bg: #d7d6d5;
   --color-surface: #e6e6e6;
@@ -71,9 +74,10 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-family: var(--font-minecraft);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.02em;
     line-height: 1.1;
   }
 

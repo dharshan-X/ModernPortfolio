@@ -98,24 +98,26 @@ export default function Hero() {
     <section 
       id="hero" 
       ref={containerRef} 
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#e6e6e6] select-none text-black"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-transparent select-none text-black"
     >
       {/* 60/40 Split Background */}
-      {/* Top 60dvh: Light Grey */}
-      <div className="absolute top-0 left-0 right-0 h-[60dvh] bg-[#e6e6e6] z-0" />
+      {/* Top 60dvh: Light Grey Veil */}
+      <div data-mc-piece="hero" data-mc-no-chunks="true" className="absolute top-0 left-0 right-0 h-[60dvh] bg-[#e6e6e6]/[0.30] z-0" />
       {/* Flat-3D Isometric Minecraft Diorama Canvas */}
       <canvas
         ref={voxelCanvasRef}
+        data-mc-piece="hero"
+        data-mc-canvas="true"
         className="hero-top-el absolute top-0 left-0 right-0 w-full h-[60dvh] z-[5] pointer-events-none"
         aria-hidden="true"
       />
       {/* Bottom 40dvh: Solid Black */}
-      <div className="absolute bottom-0 left-0 right-0 h-[40dvh] bg-black z-0 border-t border-black/5" />
+      <div data-mc-piece="hero" data-mc-tone="ink" className="absolute bottom-0 left-0 right-0 h-[40dvh] bg-black/[0.90] z-0 border-t border-black/5" />
 
       {/* Top Header Row */}
       <div className="relative w-full px-6 md:px-12 py-8 flex justify-center items-start z-40">
         {/* Top Middle: Minimal Brand Accent */}
-        <div className="hero-top-el text-black font-mono text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-1.5">
+        <div data-mc-piece="hero" className="hero-top-el text-black font-mono text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 bg-black rotate-45" />
           <span>Dharshan Balaji</span>
         </div>
@@ -126,19 +128,21 @@ export default function Hero() {
         className="absolute inset-x-0 flex justify-center pointer-events-none z-10 select-none"
         style={{ top: `${titleLayout.topPx}px` }}
       >
-        <h1
-          ref={nameRef}
-          className="text-center font-minecraft font-normal leading-none text-black uppercase select-none whitespace-nowrap"
-          style={{
-            fontSize: `${titleLayout.fontSize}px`,
-            letterSpacing: `${LETTER_SPACING_EM}em`,
-            paddingRight: `${-LETTER_SPACING_EM}em`,
-            fontSynthesis: 'none',
-            transformOrigin: 'center 40%',
-          }}
-        >
-          Dharshan
-        </h1>
+        <div data-mc-piece="hero" className="w-fit">
+          <h1
+            ref={nameRef}
+            className="text-center font-minecraft font-normal leading-none text-black uppercase select-none whitespace-nowrap"
+            style={{
+              fontSize: `${titleLayout.fontSize}px`,
+              letterSpacing: `${LETTER_SPACING_EM}em`,
+              paddingRight: `${-LETTER_SPACING_EM}em`,
+              fontSynthesis: 'none',
+              transformOrigin: 'center 40%',
+            }}
+          >
+            Dharshan
+          </h1>
+        </div>
       </div>
 
       {/* Centered Portrait Image (z-20: Layers in middle) */}
@@ -146,11 +150,13 @@ export default function Hero() {
         ref={imgRef}
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] md:max-w-[480px] xl:max-w-[530px] h-[75dvh] md:h-[85dvh] z-20 pointer-events-none flex items-end justify-center overflow-visible"
       >
-        <img 
-          src="/hero-portrait.png" 
-          alt="Dharshan Balaji"
-          className="hero-char-img h-[90%] object-contain object-bottom filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.15)]"
-        />
+        <div data-mc-piece="hero" className="h-[90%] flex items-end justify-center">
+          <img 
+            src="/hero-portrait.png" 
+            alt="Dharshan Balaji"
+            className="hero-char-img h-full object-contain object-bottom filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.15)]"
+          />
+        </div>
       </div>
 
       {/* Overlaid Outline Title Text (z-30: Layers in front for 3D depth) */}
@@ -158,29 +164,31 @@ export default function Hero() {
         className="absolute inset-x-0 flex justify-center pointer-events-none z-30 select-none"
         style={{ top: `${titleLayout.topPx}px` }}
       >
-        <h1
-          ref={nameOutlineRef}
-          className="text-center font-minecraft font-normal leading-none uppercase select-none whitespace-nowrap"
-          style={{
-            fontSize: `${titleLayout.fontSize}px`,
-            letterSpacing: `${LETTER_SPACING_EM}em`,
-            paddingRight: `${-LETTER_SPACING_EM}em`,
-            fontSynthesis: 'none',
-            transformOrigin: 'center 40%',
-            WebkitTextStroke: '1.2px rgba(255,255,255,0.7)',
-            color: 'transparent',
-            textFillColor: 'transparent',
-          }}
-        >
-          Dharshan
-        </h1>
+        <div data-mc-piece="hero" className="w-fit">
+          <h1
+            ref={nameOutlineRef}
+            className="text-center font-minecraft font-normal leading-none uppercase select-none whitespace-nowrap"
+            style={{
+              fontSize: `${titleLayout.fontSize}px`,
+              letterSpacing: `${LETTER_SPACING_EM}em`,
+              paddingRight: `${-LETTER_SPACING_EM}em`,
+              fontSynthesis: 'none',
+              transformOrigin: 'center 40%',
+              WebkitTextStroke: '1.2px rgba(255,255,255,0.7)',
+              color: 'transparent',
+              textFillColor: 'transparent',
+            }}
+          >
+            Dharshan
+          </h1>
+        </div>
       </div>
 
       {/* Bottom Content Area (Overlaying Black Section) */}
       <div className="relative w-full px-6 md:px-12 pb-10 md:pb-16 flex flex-col md:flex-row justify-between items-end gap-6 md:gap-0 z-40">
         
         {/* Bottom Left: Bio Details */}
-        <div className="hero-bottom-left flex flex-col gap-6 text-left max-w-sm md:max-w-md">
+        <div data-mc-piece="hero" className="hero-bottom-left flex flex-col gap-6 text-left max-w-sm md:max-w-md">
           {/* Accent Dots */}
           <div className="flex gap-1.5">
             <span className="w-1.5 h-1.5 bg-white/40 rotate-45" />
@@ -197,8 +205,11 @@ export default function Hero() {
         </div>
 
         {/* Bottom Right: Developer Name Title */}
-        <div className="hero-bottom-right flex flex-col items-start md:items-end text-left md:text-right text-white">
-          <h2 className="text-2xl sm:text-4xl md:text-[46px] font-satoshi font-black leading-[0.9] tracking-tighter uppercase">
+        <div data-mc-piece="hero" className="hero-bottom-right flex flex-col items-start md:items-end text-left md:text-right text-white">
+          <h2
+            className="text-xl sm:text-3xl md:text-[38px] font-minecraft font-normal leading-none tracking-[0.04em] uppercase"
+            style={{ fontSynthesis: 'none' }}
+          >
             Dharshan Balaji
           </h2>
         </div>

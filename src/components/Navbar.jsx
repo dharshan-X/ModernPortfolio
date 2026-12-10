@@ -64,6 +64,7 @@ export default function Navbar() {
 
   const scrollTo = (e, href) => {
     e.preventDefault()
+    window.dispatchEvent(new CustomEvent('voxel:nav-jump', { detail: { durationMs: 1250 } }))
     if (lenisRef && lenisRef.current) {
       lenisRef.current.scrollTo(href, {
         offset: 0,

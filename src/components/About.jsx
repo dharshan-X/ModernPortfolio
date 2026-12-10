@@ -10,21 +10,21 @@ export default function About() {
   const paragraphRef = useRef(null)
 
   useGSAP(() => {
-    if (!paragraphRef.current) return
+    if (!paragraphRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     
     const words = paragraphRef.current.querySelectorAll('.scrub-word')
     if (!words.length) return
     
     gsap.fromTo(words, 
-      { opacity: 0.1 },
+      { opacity: 0.65 },
       {
         opacity: 1,
-        stagger: 0.05,
+        stagger: 0.04,
         ease: 'none',
         scrollTrigger: {
           trigger: paragraphRef.current,
-          start: 'top 85%',
-          end: 'bottom 60%',
+          start: 'top 90%',
+          end: 'top 50%',
           scrub: true,
         }
       }
@@ -42,31 +42,36 @@ export default function About() {
   ]
 
   return (
-    <section id="about" className="py-32 md:py-48 bg-bg relative overflow-hidden">
+    <section id="about" className="py-32 md:py-48 bg-transparent relative overflow-x-clip">
       {/* Background Atmosphere for this section */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(0,0,0,0.015),transparent_40%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-6 md:gap-12 lg:gap-16 items-start">
           
-          {/* Sticky Header Column (Enhanced Original) */}
+          {/* Sticky Header Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 relative z-10">
-            <h2 className="text-[36px] sm:text-[50px] md:text-[70px] lg:text-[90px] font-outfit font-black leading-[0.9] tracking-tighter uppercase text-primary mb-6">
-              THE <br />
-              <span className="text-glow opacity-60">VISION</span>
-            </h2>
-            <div className="w-20 h-1.5 bg-primary rounded-full" />
+            <div data-mc-piece="about">
+              <h2
+                className="text-[36px] sm:text-[48px] md:text-[62px] lg:text-[72px] font-minecraft font-normal leading-[1.05] tracking-[0.03em] uppercase text-primary mb-6"
+                style={{ fontSynthesis: 'none' }}
+              >
+                THE <br />
+                <span className="text-glow opacity-75">VISION</span>
+              </h2>
+              <div className="w-20 h-2 bg-[#141414] shadow-[2px_2px_0_#ffffff]" />
+            </div>
           </div>
 
-          {/* Content Column (Enhanced Original) */}
+          {/* Content Column */}
           <div className="lg:col-span-8 space-y-12">
-            <div className="grid md:grid-cols-2 gap-12 items-start">
+            <div className="grid md:grid-cols-2 gap-10 items-start">
               
               {/* Text, Philosophy & Stats */}
               <div className="space-y-8">
-                <div className="space-y-6 text-base md:text-xl text-text-muted leading-relaxed font-outfit font-medium">
+                <div data-mc-piece="about" className="space-y-6 text-base md:text-xl text-[#262626] leading-relaxed font-outfit font-medium">
                   {/* GSAP Word Reveal Paragraph */}
-                  <p ref={paragraphRef} className="text-text select-none">
+                  <p ref={paragraphRef} className="text-[#111111] select-none">
                     {bioWords.map((word, i) => (
                       <span key={i} className="scrub-word inline-block mr-1.5 transition-colors duration-300">
                         {word}
@@ -74,24 +79,24 @@ export default function About() {
                     ))}
                   </p>
                   
-                  <p className="text-lg text-text-muted font-normal leading-relaxed">
-                    My philosophy is simple: <span className="text-text font-bold">"Why use garbage collection when you can manually manage memory and cry?"</span>. 
+                  <p className="text-lg text-[#303030] font-normal leading-relaxed">
+                    My philosophy is simple: <span className="text-[#111111] font-bold">&quot;Why use garbage collection when you can manually manage memory and cry?&quot;</span>. 
                     I thrive on low-level optimization and high-level design.
                   </p>
                   
-                  <div className="text-base font-normal opacity-85 italic border-l-2 border-black/20 pl-4 py-1">
-                    "Brew coffee, write code, introduce bugs, google the error, fix bugs, repeat."
+                  <div className="text-base font-normal text-[#262626] italic border-l-2 border-black/30 pl-4 py-1">
+                    &quot;Brew coffee, write code, introduce bugs, google the error, fix bugs, repeat.&quot;
                   </div>
                 </div>
 
                 {/* Grid of Stats */}
-                <div className="grid grid-cols-2 gap-6 pt-8 border-t border-black/10">
+                <div data-mc-piece="about" className="grid grid-cols-2 gap-6 pt-8 border-t border-black/15">
                   {stats.map((stat) => (
                     <div key={stat.label} className="group/stat">
-                      <p className="text-2xl md:text-3xl font-outfit font-black text-primary mb-1 group-hover/stat:translate-x-1 transition-transform duration-300">
+                      <p className="text-2xl md:text-3xl font-[Pixelify_Sans,sans-serif] font-bold text-[#141414] mb-1 group-hover/stat:translate-x-1 transition-transform duration-300">
                         {stat.value}
                       </p>
-                      <p className="text-[10px] text-text-muted uppercase tracking-[0.2em] font-extrabold font-outfit">
+                      <p className="text-[10px] text-[#3a3a3a] uppercase tracking-[0.12em] font-bold font-[Silkscreen,monospace]">
                         {stat.label}
                       </p>
                     </div>
@@ -100,7 +105,7 @@ export default function About() {
               </div>
 
               {/* GitHub Card Wrapper */}
-              <div className="w-full hover:scale-[1.01] transition-transform duration-500">
+              <div data-mc-piece="about" className="w-full">
                 <GithubProfileCard username="dharshan-X" />
               </div>
 
@@ -109,9 +114,9 @@ export default function About() {
         </div>
 
         {/* Subtle Tech Marquee */}
-        <div className="w-full overflow-hidden py-8 border-y border-black/5 mt-20 relative">
+        <div data-mc-piece="about" className="w-full overflow-hidden py-8 border-y border-black/10 mt-20 relative">
           <div className="flex w-full overflow-hidden">
-            <div className="animate-marquee whitespace-nowrap flex gap-16 text-xs sm:text-sm font-outfit font-bold tracking-[0.3em] uppercase text-text-muted/50">
+            <div className="animate-marquee whitespace-nowrap flex gap-16 text-xs font-[Silkscreen,monospace] font-bold tracking-[0.25em] uppercase text-[#3f3f3f]">
               <span>SYSTEM ARCHITECTURE</span>
               <span>•</span>
               <span>LOW-LEVEL OPTIMIZATION</span>
@@ -122,7 +127,7 @@ export default function About() {
               <span>•</span>
               <span>COMPUTER VISION</span>
               <span>•</span>
-              <span>RUST & GO DEVELOPMENT</span>
+              <span>RUST &amp; GO DEVELOPMENT</span>
               <span>•</span>
               <span>ASYNCHRONOUS ENGINE DESIGN</span>
               <span>•</span>
@@ -137,7 +142,7 @@ export default function About() {
               <span>•</span>
               <span>COMPUTER VISION</span>
               <span>•</span>
-              <span>RUST & GO DEVELOPMENT</span>
+              <span>RUST &amp; GO DEVELOPMENT</span>
               <span>•</span>
               <span>ASYNCHRONOUS ENGINE DESIGN</span>
               <span>•</span>

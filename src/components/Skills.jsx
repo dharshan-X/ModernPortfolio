@@ -343,19 +343,19 @@ export default function Skills() {
   const introWords = introText.split(' ')
 
   useGSAP(() => {
-    // 1. Scrubbing Text Reveal
-    if (revealParagraphRef.current) {
+    // 1. Scrubbing Text Reveal (readable baseline)
+    if (revealParagraphRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const words = revealParagraphRef.current.querySelectorAll('.scrub-word')
       gsap.fromTo(words,
-        { opacity: 0.1 },
+        { opacity: 0.65 },
         {
           opacity: 1,
-          stagger: 0.05,
+          stagger: 0.04,
           ease: 'none',
           scrollTrigger: {
             trigger: revealParagraphRef.current,
-            start: 'top 85%',
-            end: 'bottom 60%',
+            start: 'top 90%',
+            end: 'top 50%',
             scrub: true,
           }
         }
@@ -363,19 +363,20 @@ export default function Skills() {
     }
 
     // 2. Vertical slices entry stagger reveal
-    if (accordionRef.current) {
+    if (accordionRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const slices = accordionRef.current.querySelectorAll('.accordion-slice')
       gsap.fromTo(slices,
-        { y: 60, opacity: 0 },
+        { y: 30, opacity: 0.85 },
         {
           y: 0,
           opacity: 1,
-          stagger: 0.1,
-          duration: 1.2,
-          ease: 'power4.out',
+          stagger: 0.08,
+          duration: 0.6,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: accordionRef.current,
-            start: 'top 85%',
+            start: 'top 90%',
+            once: true,
           }
         }
       )
@@ -383,7 +384,7 @@ export default function Skills() {
   }, { scope: sectionRef })
 
   return (
-    <section id="skills" ref={sectionRef} className="py-16 sm:py-24 md:py-48 bg-bg relative overflow-x-hidden w-full max-w-full select-none border-t border-black/5">
+    <section id="skills" ref={sectionRef} className="py-16 sm:py-24 md:py-48 bg-transparent relative overflow-x-clip w-full max-w-full select-none border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Editorial Split Layout */}
@@ -391,20 +392,18 @@ export default function Skills() {
           
           {/* Left Column: Pinned Sidebar Header & Intro Text */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit space-y-10">
-            <div className="space-y-6">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-black animate-pulse" />
-                <span className="font-mono text-xs uppercase tracking-widest text-text-muted">SYSTEM CAPABILITIES</span>
-              </div>
-              
-              <h2 className="text-3xl md:text-5xl lg:text-[48px] font-satoshi font-black leading-[1.05] tracking-tighter uppercase text-primary max-w-sm">
+            <div data-mc-piece="skills" className="space-y-6">
+              <h2
+                className="text-2xl sm:text-4xl lg:text-[40px] font-minecraft font-normal leading-[1.12] tracking-[0.03em] uppercase text-primary max-w-sm"
+                style={{ fontSynthesis: 'none' }}
+              >
                 ENGINEERING HIGH-CALIBER SYSTEMS THAT SCALE.
               </h2>
             </div>
 
-            <p ref={revealParagraphRef} className="text-[17px] text-text-muted font-satoshi leading-relaxed max-w-md">
+            <p data-mc-piece="skills" ref={revealParagraphRef} className="text-[17px] text-[#282828] font-satoshi leading-relaxed max-w-md">
               {introWords.map((word, i) => (
-                <span key={i} className="scrub-word inline-block mr-1.5 opacity-10 transition-opacity duration-300">
+                <span key={i} className="scrub-word inline-block mr-1.5 transition-opacity duration-300">
                   {word}
                 </span>
               ))}
@@ -423,11 +422,13 @@ export default function Skills() {
                 return (
                   <div
                     key={group.category}
+                    data-mc-piece="skills"
+                    data-mc-tone="card"
                     onMouseEnter={() => setExpandedIndex(index)}
-                    className={`accordion-slice relative h-full border rounded-3xl p-6 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden cursor-pointer ${
+                    className={`accordion-slice relative h-full border rounded-3xl p-6 transition-[flex-grow,background-color,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden cursor-pointer ${
                       isExpanded 
                         ? 'flex-[4] bg-surface border-black/20 shadow-[0_30px_60px_rgba(0,0,0,0.03)]' 
-                        : 'flex-[1] bg-surface/30 border-black/5 hover:bg-surface/50 hover:border-black/10'
+                        : 'flex-[1] bg-surface/55 border-black/10 hover:bg-surface/75 hover:border-black/20'
                     }`}
                   >
                     {/* Collapsed State Visual */}
@@ -438,8 +439,8 @@ export default function Skills() {
                       <div className="flex flex-col items-center gap-8">
                         <Icon className="w-5 h-5 text-text-muted" />
                         <span 
-                          className="font-satoshi text-lg font-black uppercase tracking-widest text-text-muted/50 whitespace-nowrap select-none"
-                          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                          className="font-minecraft text-base font-normal uppercase tracking-[0.12em] text-[#3a3a3a] whitespace-nowrap select-none"
+                          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSynthesis: 'none' }}
                         >
                           {group.category}
                         </span>
@@ -448,7 +449,7 @@ export default function Skills() {
                     </div>
 
                     {/* Expanded State Visual */}
-                    <div className={`h-full flex flex-col justify-between transition-all duration-500 delay-100 ${
+                    <div className={`h-full flex flex-col justify-between transition-[opacity,transform] duration-500 ${
                       isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
                     }`}>
                       <div className="space-y-4">
@@ -462,7 +463,10 @@ export default function Skills() {
                           <Icon className="w-5 h-5 text-primary" />
                         </div>
                         
-                        <h3 className="text-2xl font-satoshi font-black tracking-tight uppercase text-primary">
+                        <h3
+                          className="text-xl font-minecraft font-normal tracking-[0.03em] uppercase text-primary"
+                          style={{ fontSynthesis: 'none' }}
+                        >
                           {group.category}
                         </h3>
                         
@@ -505,13 +509,20 @@ export default function Skills() {
                 return (
                   <div
                     key={group.category}
+                    data-mc-piece="skills"
+                    data-mc-tone="card"
                     onClick={() => setExpandedIndex(isExpanded ? -1 : index)}
                     className="border border-black/10 rounded-2xl bg-surface p-5 transition-all duration-300 overflow-hidden"
                   >
                     <div className="flex justify-between items-center cursor-pointer">
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-xs text-text-muted">0{index + 1}</span>
-                        <h4 className="text-base font-satoshi font-black uppercase text-primary">{group.category}</h4>
+                        <h4
+                          className="text-base font-minecraft font-normal uppercase text-primary"
+                          style={{ fontSynthesis: 'none' }}
+                        >
+                          {group.category}
+                        </h4>
                       </div>
                       <Icon className="w-5 h-5 text-text-muted" />
                     </div>
@@ -548,9 +559,9 @@ export default function Skills() {
         </div>
 
         {/* Dynamic Infinite Marquee at the bottom of the section */}
-        <div className="w-full overflow-hidden py-6 border-y border-black/5 mt-12 md:mt-24 relative select-none">
+        <div data-mc-piece="skills" className="w-full overflow-hidden py-6 border-y border-black/10 mt-12 md:mt-24 relative select-none">
           <div className="flex w-full overflow-hidden">
-            <div className="animate-marquee whitespace-nowrap flex gap-12 text-xs font-satoshi font-black tracking-[0.3em] uppercase text-text-muted/30">
+            <div className="animate-marquee whitespace-nowrap flex gap-12 text-xs font-[Silkscreen,monospace] font-bold tracking-[0.25em] uppercase text-[#3f3f3f]">
               <span>DISTRIBUTED SYSTEMS</span>
               <span>•</span>
               <span>LOW-LEVEL OPTIMIZATION</span>
